@@ -1,0 +1,88 @@
+name: AI task
+description: AI に安全に実装を依頼するための Issue
+title: "[AI] "
+labels:
+  - ai-task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue 本文が AI の唯一の作業指示です。実装範囲と完了条件を具体的に記載してください。
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: 何を実現するかを簡潔に記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: 背景、現状、解決したい問題を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: 必須要件を箇条書きで記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: 完了を判定できる条件をチェックリストで記載してください。
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-goals
+      description: 今回は対応しない範囲を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: technical-notes
+    attributes:
+      label: Technical Notes
+      description: 関連ファイル、制約、参考情報を記載してください。
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      description: DB migration、認証、課金、個人情報、削除処理を含む場合は high を選択してください。
+      options:
+        - low
+        - medium
+        - high
+    validations:
+      required: true
+  - type: textarea
+    id: test-plan
+    attributes:
+      label: Test Plan
+      description: 必要な unit test と手動確認を記載してください。
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - small
+        - medium
+        - large
+    validations:
+      required: true
+  - type: checkboxes
+    id: ai-execution
+    attributes:
+      label: AI Execution
+      description: ai-ready label は Issue 作成後に人間が付与します。
+      options:
+        - label: ai-ready label を付ける準備ができている
+        - label: allow-auto-implementation
+        - label: requires-human-decision
